@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スーパーマーケットたんけんガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Application Structure Plan: A single-page infographic structured as a "Supermarket Exploration Guide." The layout uses a 2x2 grid for the four main themes from the source document, making it easy to see all topics at a glance. This structure was chosen to be visually engaging and simple for elementary students, turning a list of questions into a fun "mission brief" for their field trip. Each section is a self-contained card, focusing on one aspect of the supermarket. -->
+    <!-- Visualization & Content Choices: Source Info: Four categories of questions for a field trip. -> Goal: Organize & Inform. -> Viz/Presentation Method: The information is presented in visually distinct cards with large icons (Unicode) and structured lists. A simple flowchart for "Store Operations" is created with HTML/CSS to visualize a process. Pictographs (Unicode) are used to represent customer types. -> Interaction: None, this is a static visual guide. -> Justification: As the source material is qualitative (questions), traditional charts are not applicable. This design visualizes the themes and key concepts behind the questions, making the information digestible and exciting for a young audience. -> Library/Method: HTML/CSS with Tailwind. NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Hiragino Sans', 'ヒラギノ角ゴシック', 'メイリオ', Meiryo, 'MS PGothic', sans-serif;
+            background-color: #F5F5F5;
+            color: #333333;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .card-title {
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .card-title span {
+            font-size: 3rem;
+            margin-right: 1rem;
+        }
+        .question-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        .question-icon {
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            font-size: 1.25rem;
+        }
+        .flow-arrow {
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold" style="color: #00BFFF;">スーパーマーケットたんけんガイド</h1>
+            <p class="mt-4 text-lg text-gray-600">お店にかくされた「ひみつ」をみつけ出そう！</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="card">
+                <h2 class="card-title text-3xl" style="color: #FF5C5C;"><span>🏪</span>お店のしくみ</h2>
+                <p class="text-gray-600 mb-6">お店がどうやって動いているのか、うらがわを探検してみよう！</p>
+                <div class="space-y-4">
+                    <div class="question-item">
+                        <div class="question-icon">👥</div>
+                        <div><strong class="font-bold">お客さんと働く人：</strong>1日に何人くらいのお客さんが来る？ 働いている人は何人いるんだろう？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">⏰</div>
+                        <div><strong class="font-bold">お店の準備：</strong>開店前にどんな準備をしているのかな？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">🚚</div>
+                        <div><strong class="font-bold">商品の流れ：</strong>商品はどこから、どうやってお店にとどくんだろう？<br>
+                            <div class="mt-2 text-sm text-center bg-gray-100 p-2 rounded-lg">
+                                <span class="font-semibold">トラック</span> <span class="flow-arrow text-gray-400">-></span> <span class="font-semibold">お店のうら</span> <span class="flow-arrow text-gray-400">-></span> <span class="font-semibold">売り場</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">💰</div>
+                        <div><strong class="font-bold">ねだんの決め方：</strong>商品のねだんはどうやって決めているの？</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title text-3xl" style="color: #32CD32;"><span>🥕</span>商品と仕入れ</h2>
+                <p class="text-gray-600 mb-6">安全でおいしい食べ物のひみつをさがそう！</p>
+                <div class="space-y-4">
+                    <div class="question-item">
+                        <div class="question-icon">🥇</div>
+                        <div><strong class="font-bold">人気商品は？：</strong>みんなが1番よく買うものは何だろう？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">📅</div>
+                        <div><strong class="font-bold">季節の商品：</strong><span class="text-xl">🌸 🌻 🍁 ⛄️</span><br>季節によって売っている商品は変わるのかな？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">🏷️</div>
+                        <div><strong class="font-bold">セール：</strong>安くなる商品はどうやって選んでいるんだろう？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">🥩</div>
+                        <div><strong class="font-bold">お肉やお魚：</strong>どこから来ているの？ どうやってきれいにしているの？</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title text-3xl" style="color: #FFD700;"><span>✨</span>安全とかんきょう</h2>
+                <p class="text-gray-600 mb-6">みんなが安心して買い物ができる工夫を見てみよう。</p>
+                <div class="space-y-4">
+                     <div class="question-item">
+                        <div class="question-icon">🧼</div>
+                        <div><strong class="font-bold">お店のせいけつさ：</strong>どうしていつもきれいなの？ 誰がおそうじしているんだろう？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">🕰️</div>
+                        <div><strong class="font-bold">賞味期限や消費期限：</strong>期限が近づいた食べ物はどうなるの？ </div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">♻️</div>
+                        <div><strong class="font-bold">地球へのやさしさ：</strong>かんきょうのためにどんな取り組みをしているのかな？ (例: リサイクル、エコバッグ)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title text-3xl" style="color: #00BFFF;"><span>❤️</span>お客さんへの工夫</h2>
+                <p class="text-gray-600 mb-6">みんなが楽しく買い物できるためのサービスを探そう！</p>
+                <div class="space-y-4">
+                     <div class="question-item">
+                        <div class="question-icon">👨‍👩‍👧‍👦</div>
+                        <div><strong class="font-bold">どんなお客さんが来る？：</strong>子どもからお年寄りまで、いろいろな人が来るのかな？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">🎡</div>
+                        <div><strong class="font-bold">ガチャガチャのひみつ：</strong>どうしてお店の前にガチャガチャが置いてあるんだろう？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">♿</div>
+                        <div><strong class="font-bold">みんなへのやさしさ：</strong>小さな子どもやお年寄りの方が買い物をしやすいように、どんな工夫があるかな？</div>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-icon">🎉</div>
+                        <div><strong class="font-bold">楽しいイベント：</strong>お客さんが楽しめるように、どんなイベントやキャンペーンがあるの？</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-500">
+            <p>さあ、スーパーマーケット探検に出発だ！</p>
+        </footer>
+    </div>
+    <script>
+        const unusedTooltipConfig = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</body>
+</html>
